@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #f4ede0;
+  --paper-dim: #d9d1c2;
+  --bone: #1a1a1c;
+  --amber: #f5a623;
+  --amber-deep: #c97f0d;
+  --rust: #8b3a1a;
+  --rule: rgba(244, 237, 224, 0.18);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-bone: var(--bone);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-rust: var(--rust);
+  --color-rule: var(--rule);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper-grain texture on body */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(rgba(244, 237, 224, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: screen;
+}
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-feature-settings: "ss01", "ss02", "salt";
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
+}
+
+.mono {
+  font-family: var(--font-mono), monospace;
+  font-feature-settings: "ss01";
+}
+
+.rule {
+  border-color: var(--rule);
+}
+
+.amber-glow {
+  text-shadow: 0 0 24px rgba(245, 166, 35, 0.35);
+}
+
+/* Score bar animation */
+@keyframes fill {
+  from { width: 0; }
+  to { width: var(--target); }
+}
+.score-bar {
+  animation: fill 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Cursor blink for terminal feel */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.blink::after {
+  content: "▍";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+  color: var(--amber);
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
