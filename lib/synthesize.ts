@@ -7,7 +7,7 @@
 // ============================================================
 
 import Anthropic from "@anthropic-ai/sdk";
-import type { AuditPayload, AuditReport } from "../types";
+import type { AuditPayload, AuditReport, RankGridResult } from "./types";
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -142,7 +142,7 @@ function prunePayload(p: AuditPayload): AuditPayload {
     pruned.scrape.jsonLd = []; // signal already captured in hasLocalBusinessSchema
   }
   // Compress rank grids — Claude doesn't need every cell, just the stats
-  pruned.rankGrids = pruned.rankGrids.map((g) => ({
+  pruned.rankGrids = pruned.rankGrids.map((g: RankGridResult) => ({
     ...g,
     grid: [], // drop the 49-cell array; averageRank / visibilityPct / top3Pct carry the signal
   }));
